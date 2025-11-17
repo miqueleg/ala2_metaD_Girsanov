@@ -1,0 +1,105 @@
+## O P E N M M  S I M U L A T I O N 
+## created 2025-11-14 12:37:47.130141
+## ____________________________________________________________________________________
+forcefield_directory:  /home/mestevez/Projects/Girsanov/metaD/.// 
+input_directory     :  /home/mestevez/Projects/Girsanov/metaD/inputMD/ 
+prmtop_input        :  ala2_tip3p 
+inpcrd_input        :  ala2_tip3p 
+## O P E N M M  S I M U L A T I O N 
+## created 2025-11-14 12:51:38.427987
+## ____________________________________________________________________________________
+forcefield_directory:  /home/mestevez/Projects/Girsanov/metaD/.// 
+input_directory     :  /home/mestevez/Projects/Girsanov/metaD/inputMD/ 
+prmtop_input        :  ala2_tip3p 
+inpcrd_input        :  ala2_tip3p 
+##               _____________________________________________________________________
+## S T A R T E D 
+##               _____________________________________________________________________
+integrator_scheme:  LangevinWithGirsanov 
+nsteps           :  1500000 
+nstxout          :  100 
+temperature      :  300.0 K 
+collision_rate   :  2.0 /ps 
+timestep         :  1.0 fs 
+splitting        :  R V O V R 
+nonbondedMethod  :  PME 
+nonbondedCutoff  :  0.6 nm 
+constraints      :  HBonds 
+##               _____________________________________________________________________
+# --- units ---
+UNITS LENGTH=A TIME=ps ENERGY=kcal/mol
+
+# --- CVs (adjust atom indices to your topology!) ---
+phi: TORSION ATOMS=5,7,9,15
+psi: TORSION ATOMS=7,9,15,17
+
+# --- well-tempered metadynamics on (phi,psi) ---
+METAD ...
+  LABEL=wtmeta
+  ARG=phi,psi
+  PACE=250                 # hill every 250 MD steps (faster bias deposition)
+  HEIGHT=0.4               # kcal/mol initial hill height
+  SIGMA=0.35,0.35          # radians
+  BIASFACTOR=10            # gamma = (T+ΔT)/T
+  TEMP=300                 # <<< REQUIRED: temperature in K (match your OpenMM T)
+  FILE=HILLS
+  GRID_MIN=-pi,-pi
+  GRID_MAX=pi,pi
+  GRID_BIN=400,400
+... METAD
+
+# --- outputs (after labels exist) ---
+# run_metad_girsanov_openmm.py injects the absolute COLVAR path and stride here.
+PRINT ARG=phi,psi FILE=%s STRIDE=%d
+PRINT ARG=wtmeta.bias STRIDE=100 FILE=BIAS
+##               _____________________________________________________________________
+Simulation Start 2025-11-14 12:51:49.244255
+## O P E N M M  S I M U L A T I O N 
+## created 2025-11-14 12:58:09.338125
+## ____________________________________________________________________________________
+forcefield_directory:  /home/mestevez/Projects/Girsanov/metaD/.// 
+input_directory     :  /home/mestevez/Projects/Girsanov/metaD/inputMD/ 
+prmtop_input        :  ala2_tip3p 
+inpcrd_input        :  ala2_tip3p 
+##               _____________________________________________________________________
+## S T A R T E D 
+##               _____________________________________________________________________
+integrator_scheme:  LangevinWithGirsanov 
+nsteps           :  1500000 
+nstxout          :  100 
+temperature      :  300.0 K 
+collision_rate   :  2.0 /ps 
+timestep         :  1.0 fs 
+splitting        :  R V O V R 
+nonbondedMethod  :  PME 
+nonbondedCutoff  :  0.6 nm 
+constraints      :  HBonds 
+##               _____________________________________________________________________
+# --- units ---
+UNITS LENGTH=A TIME=ps ENERGY=kcal/mol
+
+# --- CVs (adjust atom indices to your topology!) ---
+phi: TORSION ATOMS=5,7,9,15
+psi: TORSION ATOMS=7,9,15,17
+
+# --- well-tempered metadynamics on (phi,psi) ---
+METAD ...
+  LABEL=wtmeta
+  ARG=phi,psi
+  PACE=250                 # hill every 250 MD steps (faster bias deposition)
+  HEIGHT=0.4               # kcal/mol initial hill height
+  SIGMA=0.35,0.35          # radians
+  BIASFACTOR=10            # gamma = (T+ΔT)/T
+  TEMP=300                 # <<< REQUIRED: temperature in K (match your OpenMM T)
+  FILE=HILLS
+  GRID_MIN=-pi,-pi
+  GRID_MAX=pi,pi
+  GRID_BIN=400,400
+... METAD
+
+# --- outputs (after labels exist) ---
+PRINT ARG=phi,psi STRIDE=100 FILE=COLVAR
+PRINT ARG=wtmeta.bias STRIDE=100 FILE=BIAS
+##               _____________________________________________________________________
+Simulation Start 2025-11-14 12:58:19.387256
+Simulation End 2025-11-14 13:06:19.705042

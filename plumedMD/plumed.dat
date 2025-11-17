@@ -1,0 +1,25 @@
+# --- units ---
+UNITS LENGTH=A TIME=ps ENERGY=kcal/mol
+
+# --- CVs (adjust atom indices to your topology!) ---
+phi: TORSION ATOMS=5,7,9,15
+psi: TORSION ATOMS=7,9,15,17
+
+# --- well-tempered metadynamics on (phi,psi) ---
+METAD ...
+  LABEL=wtmeta
+  ARG=phi,psi
+  PACE=250                 # hill every 250 MD steps (faster bias deposition)
+  HEIGHT=0.4               # kcal/mol initial hill height
+  SIGMA=0.35,0.35          # radians
+  BIASFACTOR=10            # gamma = (T+ΔT)/T
+  TEMP=300                 # <<< REQUIRED: temperature in K (match your OpenMM T)
+  FILE=HILLS
+  GRID_MIN=-pi,-pi
+  GRID_MAX=pi,pi
+  GRID_BIN=400,400
+... METAD
+
+# --- outputs (after labels exist) ---
+PRINT ARG=phi,psi STRIDE=100 FILE=COLVAR
+PRINT ARG=wtmeta.bias STRIDE=100 FILE=BIAS
